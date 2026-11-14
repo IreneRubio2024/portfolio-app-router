@@ -173,21 +173,41 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                         ))}
                       </div>
                     )}
-                    <Button
-                      asChild
-                      variant="outline"
-                      size="default"
-                      className={`font-body bg-transparent gap-2 transition-colors ${dark ? "border-white/25 text-white/80 hover:bg-white hover:text-[#191b1e] hover:border-white" : "border-black/20 text-[#171717]/80 hover:bg-[#171717] hover:text-white hover:border-[#171717]"}`}
-                    >
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Open ${project.name} in a new tab`}
-                      >
-                        Open project
-                      </a>
-                    </Button>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        {
+                          href: project.url,
+                          label: project.mobileUrl ? "Web app" : "Open project",
+                          aria: `Open ${project.name} in a new tab`,
+                        },
+                        ...(project.mobileUrl
+                          ? [
+                              {
+                                href: project.mobileUrl,
+                                label: "Mobile app",
+                                aria: `Open the ${project.name} mobile app in a new tab`,
+                              },
+                            ]
+                          : []),
+                      ].map((link) => (
+                        <Button
+                          key={link.href}
+                          asChild
+                          variant="outline"
+                          size="default"
+                          className={`font-body bg-transparent gap-2 transition-colors ${dark ? "border-white/25 text-white/80 hover:bg-white hover:text-[#191b1e] hover:border-white" : "border-black/20 text-[#171717]/80 hover:bg-[#171717] hover:text-white hover:border-[#171717]"}`}
+                        >
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={link.aria}
+                          >
+                            {link.label}
+                          </a>
+                        </Button>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>

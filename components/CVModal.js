@@ -5,12 +5,30 @@ import { X, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function CVModal({ onClose }) {
+  // SETUP → CLEANUP
+  //
+  // When the CV modal opens, React mounts this Client Component.
+  // The effect performs side effects outside React:
+  //   1. Listen for the Escape key so the user can close the modal.
+  //   2. Lock the body's scroll while the modal is open.
+  //
+  // When the modal unmounts (or the effect runs again), React calls
+  // the cleanup function to undo those side effects:
+  //   1. Remove the keyboard event listener.
+  //   2. Restore the body's normal scroll behaviour.
+  //
+  // React removes the CVModal itself from the DOM when the parent
+  // changes the state that controls whether the modal is rendered.
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
     };
+
+    // SETUP: subscribe to keyboard events and lock page scrolling
     document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
+
+    // CLEANUP: undo everything created/changed by this effect
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
