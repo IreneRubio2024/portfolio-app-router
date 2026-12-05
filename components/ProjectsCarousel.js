@@ -6,94 +6,10 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
   const interactiveProjects = projects.filter(
     (project) => project.type === "project",
   );
+  const featuredProjects = interactiveProjects.filter((project) => project.featured);
+  const otherProjects = interactiveProjects.filter((project) => !project.featured);
 
-  return (
-    <section
-      id="projects"
-      className={`w-full px-4 py-24 sm:px-6 lg:px-8 ${dark ? "bg-[#262626] text-[#F5F7FC]" : "bg-[#FAFAF8] text-[#171717]"}`}
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-16">
-          <h2
-            className={`font-display text-xl font-semibold uppercase tracking-[0.28em] sm:text-2xl ${dark ? "text-white/70" : "text-[#171717]/75"}`}
-          >
-            Projects
-          </h2>
-        </div>
-        {caseStudy && (
-          <article
-            className={`mb-6 overflow-hidden border shadow-sm ${dark ? "border-white/10 bg-[#2e2e2e]" : "border-black/8 bg-[#fffdfa]"}`}
-          >
-            <div
-              className={`grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10 ${dark ? "text-[#F5F7FC]" : "text-[#171717]"}`}
-            >
-              <div>
-                <Image
-                  src={caseStudy.logo}
-                  alt="Arbetsformedlingen"
-                  width={668}
-                  height={134}
-                  className="h-auto w-full max-w-[22rem]"
-                />
-                <p
-                  className={`font-body mt-5 text-xs uppercase tracking-[0.2em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
-                >
-                  {caseStudy.label}
-                </p>
-                <h3 className="font-display mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
-                  {caseStudy.name}
-                </h3>
-                <p
-                  className={`font-body mt-2 text-sm uppercase tracking-[0.16em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
-                >
-                  {caseStudy.tagline}
-                </p>
-                <p
-                  className={`font-body mt-5 max-w-2xl text-lg leading-9 ${dark ? "text-white/72" : "text-[#171717]/72"}`}
-                >
-                  {caseStudy.summary}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {caseStudy.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`font-body border px-3 py-1 text-xs uppercase tracking-[0.16em] ${dark ? "border-white/12 text-white/65" : "border-black/10 text-[#171717]/68"}`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div
-                className={`border p-6 ${dark ? "border-white/10 bg-[#242424]" : "border-black/8 bg-white"}`}
-              >
-                <p
-                  className={`font-display text-sm uppercase tracking-[0.18em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
-                >
-                  Case study snapshot
-                </p>
-                <div className="mt-5 space-y-5">
-                  {caseStudy.sections.map((item) => (
-                    <div key={item.title}>
-                      <p
-                        className={`font-display text-sm uppercase tracking-[0.14em] ${dark ? "text-white/65" : "text-[#171717]/62"}`}
-                      >
-                        {item.title}
-                      </p>
-                      <p
-                        className={`font-body mt-2 text-base leading-8 ${dark ? "text-white/72" : "text-[#171717]/72"}`}
-                      >
-                        {item.body}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </article>
-        )}
-        <div className="grid gap-4 md:grid-cols-2">
-          {interactiveProjects.map((project) => (
+  const renderProject = (project) => (
             <article
               key={project.id}
               className={`group overflow-hidden border shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${dark ? "bg-[#2e2e2e] border-white/10 hover:border-white/22" : "bg-white border-black/8 hover:bg-[#f5f5f0] hover:border-black/18"}`}
@@ -177,7 +93,9 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                       {[
                         {
                           href: project.url,
-                          label: project.mobileUrl ? "Web app" : "Open project",
+                          label:
+                            project.urlLabel ??
+                            (project.mobileUrl ? "Web app" : "Open project"),
                           aria: `Open ${project.name} in a new tab`,
                         },
                         ...(project.mobileUrl
@@ -186,6 +104,15 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                                 href: project.mobileUrl,
                                 label: "Mobile app",
                                 aria: `Open the ${project.name} mobile app in a new tab`,
+                              },
+                            ]
+                          : []),
+                        ...(project.repoUrl
+                          ? [
+                              {
+                                href: project.repoUrl,
+                                label: "GitHub",
+                                aria: `Open the ${project.name} code on GitHub in a new tab`,
                               },
                             ]
                           : []),
@@ -212,7 +139,101 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                 )}
               </div>
             </article>
-          ))}
+  );
+
+
+  return (
+    <section
+      id="projects"
+      className={`w-full px-4 py-24 sm:px-6 lg:px-8 ${dark ? "bg-[#262626] text-[#F5F7FC]" : "bg-[#FAFAF8] text-[#171717]"}`}
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-16">
+          <h2
+            className={`font-display text-xl font-semibold uppercase tracking-[0.28em] sm:text-2xl ${dark ? "text-white/70" : "text-[#171717]/75"}`}
+          >
+            Projects
+          </h2>
+        </div>
+        {featuredProjects.length > 0 && (
+          <div className="grid gap-4 md:grid-cols-2">
+            {featuredProjects.map(renderProject)}
+          </div>
+        )}
+        {caseStudy && (
+          <article
+            className={`my-6 overflow-hidden border shadow-sm ${dark ? "border-white/10 bg-[#2e2e2e]" : "border-black/8 bg-[#fffdfa]"}`}
+          >
+            <div
+              className={`grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10 ${dark ? "text-[#F5F7FC]" : "text-[#171717]"}`}
+            >
+              <div>
+                <Image
+                  src={caseStudy.logo}
+                  alt="Arbetsformedlingen"
+                  width={668}
+                  height={134}
+                  className="h-auto w-full max-w-[22rem]"
+                />
+                <p
+                  className={`font-body mt-5 text-xs uppercase tracking-[0.2em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
+                >
+                  {caseStudy.label}
+                </p>
+                <h3 className="font-display mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
+                  {caseStudy.name}
+                </h3>
+                <p
+                  className={`font-body mt-2 text-sm uppercase tracking-[0.16em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
+                >
+                  {caseStudy.tagline}
+                </p>
+                <p
+                  className={`font-body mt-5 max-w-2xl text-lg leading-9 ${dark ? "text-white/72" : "text-[#171717]/72"}`}
+                >
+                  {caseStudy.summary}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {caseStudy.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={`font-body border px-3 py-1 text-xs uppercase tracking-[0.16em] ${dark ? "border-white/12 text-white/65" : "border-black/10 text-[#171717]/68"}`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div
+                className={`border p-6 ${dark ? "border-white/10 bg-[#242424]" : "border-black/8 bg-white"}`}
+              >
+                <p
+                  className={`font-display text-sm uppercase tracking-[0.18em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
+                >
+                  Case study snapshot
+                </p>
+                <div className="mt-5 space-y-5">
+                  {caseStudy.sections.map((item) => (
+                    <div key={item.title}>
+                      <p
+                        className={`font-display text-sm uppercase tracking-[0.14em] ${dark ? "text-white/65" : "text-[#171717]/62"}`}
+                      >
+                        {item.title}
+                      </p>
+                      <p
+                        className={`font-body mt-2 text-base leading-8 ${dark ? "text-white/72" : "text-[#171717]/72"}`}
+                      >
+                        {item.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+        <div className="grid gap-4 md:grid-cols-2">
+          {otherProjects.map(renderProject)}
         </div>
       </div>
     </section>
