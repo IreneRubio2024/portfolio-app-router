@@ -36,7 +36,7 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                   className="h-auto w-full max-w-[22rem]"
                 />
                 <p
-                  className={`font-body mt-5 text-xs uppercase tracking-[0.2em] ${dark ? "text-white/55" : "text-[#171717]/55"}`}
+                  className={`font-body mt-5 text-xs uppercase tracking-[0.2em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
                 >
                   {caseStudy.label}
                 </p>
@@ -44,7 +44,7 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                   {caseStudy.name}
                 </h3>
                 <p
-                  className={`font-body mt-2 text-sm uppercase tracking-[0.16em] ${dark ? "text-white/55" : "text-[#171717]/58"}`}
+                  className={`font-body mt-2 text-sm uppercase tracking-[0.16em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
                 >
                   {caseStudy.tagline}
                 </p>
@@ -68,7 +68,7 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                 className={`border p-6 ${dark ? "border-white/10 bg-[#242424]" : "border-black/8 bg-white"}`}
               >
                 <p
-                  className={`font-display text-sm uppercase tracking-[0.18em] ${dark ? "text-white/55" : "text-[#171717]/55"}`}
+                  className={`font-display text-sm uppercase tracking-[0.18em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}
                 >
                   Case study snapshot
                 </p>
@@ -144,7 +144,7 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                         className="h-[88px] w-[88px] flex-shrink-0"
                       />
                       <div>
-                        <p className={`font-body text-xs uppercase tracking-[0.16em] ${dark ? "text-white/55" : "text-[#171717]/60"}`}>
+                        <p className={`font-body text-xs uppercase tracking-[0.16em] ${dark ? "text-white/55" : "text-[#171717]/65"}`}>
                           Scan to view on mobile
                         </p>
                         <a
@@ -152,7 +152,7 @@ const ProjectsCarousel = ({ dark = false, projects = [] }) => {
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`Open ${project.name} in a new tab`}
-                          className={`font-body mt-2 inline-block text-xs uppercase tracking-[0.12em] underline underline-offset-2 ${dark ? "text-white/38" : "text-[#171717]/40"}`}
+                          className={`font-body mt-2 inline-block text-xs uppercase tracking-[0.12em] underline underline-offset-2 ${dark ? "text-white/55" : "text-[#171717]/65"}`}
                         >
                           Open anyway
                         </a>

@@ -85,7 +85,9 @@ export default function AboutSection({ dark = false }) {
                 >
                   Before the code,
                   <br />
-                  <span className="text-[#095859]">there was the stage.</span>
+                  <span className={dark ? "text-[#2DD4BF]" : "text-[#095859]"}>
+                    there was the stage.
+                  </span>
                 </h3>
 
                 <p
